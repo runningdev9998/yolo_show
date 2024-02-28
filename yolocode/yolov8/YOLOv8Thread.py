@@ -132,6 +132,16 @@ class YOLOv8Thread(QThread):
                 self.setup_model(self.new_model_name)
                 self.current_model_name = self.new_model_name
             if self.is_continue:
+                if self.is_file:
+                    self.send_msg.emit("Detecting File: {}".format(os.path.basename(self.source)))
+                elif self.webcam and not self.is_url:
+                    self.send_msg.emit("Detecting Webcam: Camera_{}".format(self.source))
+                elif self.is_folder:
+                    self.send_msg.emit("Detecting Folder: {}".format(os.path.dirname(self.source[0])))
+                elif self.is_url:
+                    self.send_msg.emit("Detecting URL: {}".format(self.source))
+                else:
+                    self.send_msg.emit("Detecting: {}".format(self.source))
                 self.batch = next(datasets)
                 path, im0s, self.vid_cap, s = self.batch
                 # 原始图片送入 input框
