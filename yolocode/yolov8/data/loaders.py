@@ -138,7 +138,7 @@ class LoadStreams:
         self.running = False  # stop flag for Thread
         for thread in self.threads:
             if thread.is_alive():
-                thread.join(timeout=5)  # Add timeout
+                thread.join(timeout=1)  # Add timeout
         for cap in self.caps:  # Iterate through the stored VideoCapture objects
             try:
                 cap.release()  # release video capture
